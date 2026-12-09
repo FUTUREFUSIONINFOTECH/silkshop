@@ -1,32 +1,52 @@
+
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   BOUTIQUE360 THEME VARIABLES
+========================================= */
 
 :root {
   --b360-primary: #be185d;
   --b360-primary-hover: #9d174d;
   --b360-secondary: #fce7f3;
+
   --b360-bg: #ffffff;
   --b360-surface: #fdf7fa;
   --b360-surface-strong: #f8edf2;
+
   --b360-border: #eddce4;
   --b360-ink: #1a1518;
   --b360-muted: #665860;
+
   --b360-button: #be185d;
   --b360-button-text: #ffffff;
+
   --b360-font-display: 'Playfair Display', Georgia, serif;
   --b360-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --b360-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+/* =========================================
+   DARK MODE
+========================================= */
+
 .dark {
   --b360-bg: #110f11;
   --b360-surface: #191518;
   --b360-surface-strong: #231d22;
+
   --b360-border: #2f262c;
   --b360-ink: #f7f3f5;
   --b360-muted: #b0a3ab;
+
   --b360-secondary: #331926;
 }
+
+/* =========================================
+   BASE STYLES
+========================================= */
 
 @layer base {
   html {
@@ -40,13 +60,16 @@
     background-color: var(--b360-bg);
     color: var(--b360-ink);
     min-height: 100vh;
+    margin: 0;
   }
 
   .dark body {
     letter-spacing: 0.008em;
   }
 
-  h1, h2, .font-display {
+  h1,
+  h2,
+  .font-display {
     font-family: var(--b360-font-display);
   }
 
@@ -54,10 +77,18 @@
     font-family: var(--b360-font-mono);
   }
 
-  button, a, input, select, textarea {
+  button,
+  a,
+  input,
+  select,
+  textarea {
     outline-color: var(--b360-primary);
   }
 }
+
+/* =========================================
+   THEME UTILITY CLASSES
+========================================= */
 
 .b360-bg {
   background-color: var(--b360-bg);
@@ -91,10 +122,17 @@
   background-color: var(--b360-secondary);
 }
 
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
 .b360-btn-primary {
   background-color: var(--b360-button);
   color: var(--b360-button-text);
-  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  transition:
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .b360-btn-primary:hover:not(:disabled) {
@@ -109,27 +147,235 @@
   text-wrap: balance;
 }
 
+/* =========================================
+   INVOICE PREVIEW - SCREEN
+========================================= */
+
+#b360-invoice-dialog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#b360-invoice-preview {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  align-items: flex-start;
+}
+
+#b360-printable-invoice {
+  position: relative;
+  flex-shrink: 0;
+  height: auto;
+  min-height: max-content;
+  overflow: visible;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #111111;
+}
+
+#b360-printable-invoice table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#b360-printable-invoice img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================
+   INVOICE PRINT SETTINGS
+========================================= */
+
 @media print {
-  body * {
-    visibility: hidden;
+
+  /* Default A4 paper */
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
   }
-  #b360-printable-invoice,
-  #b360-printable-invoice * {
-    visibility: visible;
-  }
-  #b360-printable-invoice {
-    position: absolute;
-    inset: 0;
-    margin: 0 auto;
-    box-shadow: none !important;
-    border: none !important;
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
     background: #ffffff !important;
     color: #111111 !important;
   }
+
+  /* Hide entire application */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Show only invoice and its contents */
+  #b360-printable-invoice,
+  #b360-printable-invoice * {
+    visibility: visible !important;
+  }
+
+  /* Remove modal clipping */
+  #b360-invoice-dialog {
+    position: static !important;
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    background: #ffffff !important;
+  }
+
+  /* Remove modal container restrictions */
+  #b360-invoice-dialog > div {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    background: #ffffff !important;
+  }
+
+  /* Remove preview scroll container */
+  #b360-invoice-preview {
+    display: block !important;
+
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    background: #ffffff !important;
+  }
+
+  /* Main invoice sheet */
+  #b360-printable-invoice {
+    position: static !important;
+    display: block !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    background: #ffffff !important;
+    color: #111111 !important;
+
+    box-sizing: border-box !important;
+
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  /* Invoice text colors */
+  #b360-printable-invoice * {
+    color: #111111 !important;
+    box-sizing: border-box;
+  }
+
+  /* Invoice tables */
+  #b360-printable-invoice table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto;
+  }
+
+  #b360-printable-invoice thead {
+    display: table-header-group;
+  }
+
+  #b360-printable-invoice tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #b360-printable-invoice th,
+  #b360-printable-invoice td {
+    padding: 6px 4px;
+  }
+
+  /* Keep totals and footer together */
+  #b360-printable-invoice .grand-total,
+  #b360-printable-invoice .invoice-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Images */
+  #b360-printable-invoice img {
+    max-width: 100% !important;
+  }
+
+  /* Preserve backgrounds and borders */
+  #b360-printable-invoice {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Remove unnecessary shadows */
+  * {
+    text-shadow: none !important;
+  }
 }
 
+/* =========================================
+   THERMAL PRINT SUPPORT
+========================================= */
+
+/*
+  For 80mm and 58mm printers, configure the
+  actual paper size in the browser print dialog.
+
+  A4 remains the default print page size.
+*/
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
