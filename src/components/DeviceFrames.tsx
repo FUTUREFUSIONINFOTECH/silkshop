@@ -1,63 +1,180 @@
+
 import React from 'react';
-import { BatteryFull, Lock, Signal, Wifi } from 'lucide-react';
+import {
+  BatteryFull,
+  Lock,
+  Signal,
+  Wifi,
+} from 'lucide-react';
 
 interface AndroidPhoneFrameProps {
   children: React.ReactNode;
   caption?: string;
 }
 
-export function AndroidPhoneFrame({ children, caption }: AndroidPhoneFrameProps) {
+export function AndroidPhoneFrame({
+  children,
+  caption,
+}: AndroidPhoneFrameProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-6 px-4">
+    <div className="w-full flex flex-col items-center justify-center py-4 px-2">
+
+      {/* Phone Hardware */}
       <div className="relative flex items-center justify-center">
-        {/* Android hardware volume & power buttons (right edge) */}
+
+        {/* Left Volume Buttons */}
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute -right-[3px] top-28 w-[3px] h-16 rounded-r-sm bg-zinc-700"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden sm:block absolute -right-[3px] top-48 w-[3px] h-10 rounded-r-sm bg-zinc-700"
+          className="hidden sm:block absolute -left-[3px] top-32 w-[3px] h-14 rounded-l-sm bg-zinc-700"
         />
 
-        {/* Matte black Android phone chassis — strict 390px mobile width */}
-        <div className="w-[388px] max-w-[calc(100vw-2rem)] h-[790px] max-h-[calc(100vh-120px)] min-h-[600px] rounded-[42px] bg-zinc-900 p-[11px] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/10 flex flex-col">
-          {/* Inner OLED Screen */}
-          <div className="relative flex-1 w-full rounded-[32px] overflow-hidden b360-bg b360-ink flex flex-col border border-black/40">
-            {/* Android Status Bar with Center Punch-Hole Camera */}
-            <div className="relative h-8 px-5 flex items-center justify-between text-[11px] font-medium b360-bg b360-ink shrink-0 select-none z-30 border-b b360-border/40">
-              <span className="tabular-nums font-semibold">10:30</span>
-              {/* Center Punch-Hole Camera */}
+        {/* Right Power Button */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute -right-[3px] top-40 w-[3px] h-12 rounded-r-sm bg-zinc-700"
+        />
+
+        {/* Android Phone Chassis */}
+        <div
+          className="
+            relative
+            w-[340px]
+            max-w-[calc(100vw-24px)]
+            h-[780px]
+            max-h-[calc(100dvh-130px)]
+            min-h-[580px]
+            rounded-[44px]
+            bg-[#151515]
+            p-[9px]
+            shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)]
+            ring-1
+            ring-white/15
+            flex
+            flex-col
+            shrink-0
+          "
+        >
+
+          {/* Inner Phone Screen */}
+          <div
+            className="
+              relative
+              flex-1
+              min-h-0
+              w-full
+              rounded-[36px]
+              overflow-hidden
+              b360-bg
+              b360-ink
+              flex
+              flex-col
+              border
+              border-black/40
+            "
+          >
+
+            {/* Android Status Bar */}
+            <div
+              className="
+                relative
+                h-8
+                px-5
+                flex
+                items-center
+                justify-between
+                text-[11px]
+                font-medium
+                b360-bg
+                b360-ink
+                shrink-0
+                select-none
+                z-30
+                border-b
+                b360-border/40
+              "
+            >
+              <span className="tabular-nums font-semibold">
+                10:30
+              </span>
+
+              {/* Center Punch Hole Camera */}
               <div
                 aria-hidden="true"
-                className="w-3.5 h-3.5 rounded-full bg-zinc-950 ring-1 ring-zinc-700/80 shadow-inner"
+                className="
+                  absolute
+                  left-1/2
+                  -translate-x-1/2
+                  w-[13px]
+                  h-[13px]
+                  rounded-full
+                  bg-black
+                  ring-1
+                  ring-zinc-700
+                  shadow-inner
+                "
               />
+
+              {/* Status Icons */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-semibold">5G</span>
+                <span className="text-[10px] font-semibold">
+                  5G
+                </span>
+
                 <Signal className="w-3 h-3" />
                 <Wifi className="w-3 h-3" />
                 <BatteryFull className="w-3.5 h-3.5" />
               </div>
             </div>
 
-            {/* App Viewport (relative so all in-app modals/sheets stay inside the phone) */}
-            <div className="relative flex-1 min-h-0 flex flex-col overflow-hidden">
+            {/* Mobile App Viewport */}
+            <div
+              className="
+                relative
+                flex-1
+                min-h-0
+                w-full
+                flex
+                flex-col
+                overflow-hidden
+              "
+            >
               {children}
             </div>
 
-            {/* Android 3-Button / Gesture Navigation Bar */}
+            {/* Android Bottom Navigation */}
             <div
               aria-hidden="true"
-              className="h-6 b360-bg border-t b360-border/50 flex items-center justify-center shrink-0 select-none z-30"
+              className="
+                h-6
+                b360-bg
+                border-t
+                b360-border/50
+                flex
+                items-center
+                justify-center
+                shrink-0
+                select-none
+                z-30
+              "
             >
-              <div className="w-28 h-1 rounded-full bg-zinc-400/70 dark:bg-zinc-600" />
+              <div
+                className="
+                  w-28
+                  h-1
+                  rounded-full
+                  bg-zinc-400/70
+                  dark:bg-zinc-600
+                "
+              />
             </div>
+
           </div>
         </div>
       </div>
 
+      {/* Caption */}
       {caption && (
-        <div className="mt-4 text-xs b360-muted text-center">
+        <div className="mt-3 text-xs b360-muted text-center">
           {caption}
         </div>
       )}
@@ -80,16 +197,21 @@ export function DesktopMonitorFrame({
 }: DesktopMonitorFrameProps) {
   return (
     <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col items-center">
+
       {/* Monitor Outer Bezel */}
       <div className="w-full rounded-[20px] bg-zinc-900 p-2.5 sm:p-3 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.45)] ring-1 ring-white/10">
+
         {/* Screen Viewport */}
         <div className="w-full rounded-[11px] overflow-hidden b360-bg border border-zinc-800 flex flex-col">
-          {/* Desktop Browser Title / Address Bar */}
+
+          {/* Browser Address Bar */}
           <div className="h-10 px-4 bg-zinc-950 text-zinc-300 flex items-center justify-between gap-4 text-xs border-b border-zinc-800 shrink-0 select-none">
+
             <div className="flex items-center gap-2 min-w-0">
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+
               <span className="ml-2 text-[11px] font-medium text-zinc-400 hidden sm:inline truncate">
                 {title}
               </span>
@@ -101,28 +223,31 @@ export function DesktopMonitorFrame({
             </div>
 
             <div className="shrink-0 flex items-center gap-2 text-[11px] text-zinc-400">
-              {rightMeta || <span className="hidden sm:inline">Web App</span>}
+              {rightMeta || (
+                <span className="hidden sm:inline">Web App</span>
+              )}
             </div>
           </div>
 
-          {/* Scrollable Monitor Workspace */}
+          {/* Monitor Workspace */}
           <div className="w-full min-h-[640px] max-h-[calc(100vh-195px)] overflow-y-auto b360-bg b360-ink">
             {children}
           </div>
         </div>
 
-        {/* Bottom Monitor Chin */}
+        {/* Monitor Bottom Chin */}
         <div className="h-4 flex items-center justify-center pt-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
         </div>
       </div>
 
-      {/* Slim Brushed Aluminum Monitor Stand */}
+      {/* Monitor Stand */}
       <div
         aria-hidden="true"
         className="hidden sm:flex flex-col items-center select-none pointer-events-none"
       >
         <div className="w-28 h-8 bg-gradient-to-b from-zinc-400 to-zinc-300 dark:from-zinc-700 dark:to-zinc-800 shadow-inner" />
+
         <div className="w-64 h-2.5 rounded-full bg-gradient-to-b from-zinc-300 to-zinc-400 dark:from-zinc-600 dark:to-zinc-800 shadow-md" />
       </div>
     </div>
