@@ -253,7 +253,7 @@ function BoutiqueShell() {
         {activeModule === 'admin' && (
           <DesktopMonitorFrame
             title="Store Admin — Web App"
-            url="https://admin.boutique360.in"
+            url="https://admin.silkshop.in"
             rightMeta={
               loggedInStaff ? (
                 <span className="font-mono text-zinc-300 hidden sm:inline">
@@ -283,7 +283,7 @@ function BoutiqueShell() {
         {activeModule === 'pos' && (
           <DesktopMonitorFrame
             title="POS Billing Terminal — Web + Offline"
-            url="https://pos.boutique360.in"
+            url="https://pos.silkshop.in"
             rightMeta={
               <span className="font-mono text-zinc-300 hidden sm:inline">
                 {isOffline ? 'Offline Queue' : 'Online'}
@@ -299,7 +299,7 @@ function BoutiqueShell() {
         {activeModule === 'superadmin' && (
           <DesktopMonitorFrame
             title="Super Admin — Store Owner Web App"
-            url="https://owner.boutique360.in"
+            url="https://owner.silkshop.in"
             rightMeta={
               <span className="font-mono text-zinc-300 hidden sm:inline">
                 B360-OWN-001 · Owner

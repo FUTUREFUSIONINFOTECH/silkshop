@@ -18,7 +18,7 @@ export function ScopeProposalView() {
           Single Boutique Retail Management System · Full Custom Development
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-semibold b360-ink text-balance">
-          Boutique360 Project Scope, Estimation & Implementation Plan
+          silkshop Project Scope, Estimation & Implementation Plan
         </h1>
         <p className="text-sm b360-muted max-w-2xl leading-relaxed">
           Centralized online and offline retail platform unifying customer shopping apps,

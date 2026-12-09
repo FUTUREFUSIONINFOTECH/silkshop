@@ -306,7 +306,7 @@ export function AdminView({ activeStaff, onOpenPos, onOpenSuperAdmin }: AdminVie
       barcode: `890123600${seq}2`,
       category: 'பட்டுச் சேலை',
       collection: 'Festive Weaves 2026',
-      description: 'Handcrafted designer piece crafted exclusively for Boutique360.',
+      description: 'Handcrafted designer piece crafted exclusively for silkshop.',
       fabric: 'Pure Mulberry Silk',
       care: 'Dry clean only.',
       price: 15500,
@@ -448,7 +448,7 @@ export function AdminView({ activeStaff, onOpenPos, onOpenSuperAdmin }: AdminVie
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `boutique360-sales-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `silkshop-sales-report-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     notify('Sales report CSV exported');
