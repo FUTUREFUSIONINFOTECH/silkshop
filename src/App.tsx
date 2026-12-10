@@ -14,7 +14,7 @@ import { PosBillingView } from './components/PosBillingView';
 import { StaffLoginGate } from './components/StaffLoginGate';
 import { SuperAdminView } from './components/SuperAdminView';
 import { BoutiqueProvider, useBoutique } from './context/BoutiqueContext';
-import { THEME_PRESETS } from './data/seedData';
+import { BRAND_LOGO_URL, THEME_PRESETS } from './data/seedData';
 import { AppModule } from './types/boutique';
 
 const NAV_LINKS: Array<{ id: AppModule; label: string }> = [
@@ -73,13 +73,18 @@ function BoutiqueShell() {
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 h-14 border-b b360-border b360-bg/95 backdrop-blur-xs">
         <div className="max-w-[1400px] mx-auto h-full px-5 lg:px-8 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
+          {/* Zone 1: Brand logo + wordmark */}
           <button
             type="button"
             onClick={() => setActiveModule('website')}
-            className="font-display text-lg font-semibold tracking-tight b360-ink whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight b360-ink whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {lang === 'en' ? 'Thirupachi Silks' : boutiqueInfo.name}
+            <img
+              src={BRAND_LOGO_URL}
+              alt="Thirupass Silks Madurai"
+              className="w-8 h-8 rounded-lg object-cover border border-amber-500/35 shrink-0"
+            />
+            <span>{lang === 'en' ? 'Thirupass Silks' : boutiqueInfo.name}</span>
           </button>
 
           {/* Zone 2: 4 clean single-line navigation links */}
@@ -233,10 +238,10 @@ function BoutiqueShell() {
         {activeModule === 'website' && (
           <DesktopMonitorFrame
             title="Customer Shopping Website — Responsive Web"
-            url="https://thirupachisilks.in"
+            url="https://thirupass.com"
             rightMeta={
               <span className="font-mono text-zinc-300 hidden sm:inline">
-                Pure Silk · தமிழ் / English
+                Thirupass Silks · தமிழ் / English
               </span>
             }
           >
@@ -253,7 +258,7 @@ function BoutiqueShell() {
         {activeModule === 'admin' && (
           <DesktopMonitorFrame
             title="Store Admin — Web App"
-            url="https://admin.silkshop.in"
+            url="https://admin.boutique360.in"
             rightMeta={
               loggedInStaff ? (
                 <span className="font-mono text-zinc-300 hidden sm:inline">
@@ -283,7 +288,7 @@ function BoutiqueShell() {
         {activeModule === 'pos' && (
           <DesktopMonitorFrame
             title="POS Billing Terminal — Web + Offline"
-            url="https://pos.silkshop.in"
+            url="https://pos.boutique360.in"
             rightMeta={
               <span className="font-mono text-zinc-300 hidden sm:inline">
                 {isOffline ? 'Offline Queue' : 'Online'}
@@ -299,7 +304,7 @@ function BoutiqueShell() {
         {activeModule === 'superadmin' && (
           <DesktopMonitorFrame
             title="Super Admin — Store Owner Web App"
-            url="https://owner.silkshop.in"
+            url="https://owner.boutique360.in"
             rightMeta={
               <span className="font-mono text-zinc-300 hidden sm:inline">
                 B360-OWN-001 · Owner

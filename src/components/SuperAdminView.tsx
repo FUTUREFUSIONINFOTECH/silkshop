@@ -125,7 +125,7 @@ export function SuperAdminView() {
     const created = registerStaffWithLoginId({
       name: newStaff.name.trim(),
       mobile: newStaff.mobile.trim(),
-      email: newStaff.email.trim() || 'staff@silkshop.in',
+      email: newStaff.email.trim() || 'staff@boutique360.in',
       govId: newStaff.govId.trim() || 'Pending KYC',
       address: newStaff.address.trim() || 'Hyderabad',
       emergencyContact: newStaff.emergencyContact.trim() || newStaff.mobile.trim(),
@@ -157,7 +157,7 @@ export function SuperAdminView() {
   };
 
   const copyCredentials = async (s: StaffMember) => {
-    const text = `silkshop Staff Login — ${s.name} (${s.role})\nLogin ID: ${s.loginId}\nPasscode: ${s.passcode}`;
+    const text = `Boutique360 Staff Login — ${s.name} (${s.role})\nLogin ID: ${s.loginId}\nPasscode: ${s.passcode}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {

@@ -466,14 +466,21 @@ export function CustomerMobileApp() {
         <button
           type="button"
           onClick={() => setTab('home')}
-          className="text-left min-w-0 cursor-pointer"
+          className="flex items-center gap-2 text-left min-w-0 cursor-pointer"
         >
-          <div className="font-display text-[16px] font-semibold tracking-tight b360-ink leading-none truncate">
-            {lang === 'en' ? 'Thirupachi Silks' : boutiqueInfo.name}
-          </div>
-          <div className="text-[10px] b360-muted flex items-center gap-1 mt-0.5 truncate">
-            <MapPin className="w-2.5 h-2.5 shrink-0 b360-primary-text" />
-            <span className="truncate">{boutiqueInfo.cityState}</span>
+          <SafeImage
+            src={BOUTIQUE_IMAGES.brandLogo}
+            alt="Thirupass Silks"
+            className="w-8 h-8 rounded-lg object-cover border border-amber-500/35 shrink-0"
+          />
+          <div className="min-w-0">
+            <div className="font-display text-[15px] font-semibold tracking-tight b360-ink leading-none truncate">
+              {lang === 'en' ? 'Thirupass Silks' : boutiqueInfo.name}
+            </div>
+            <div className="text-[10px] b360-muted flex items-center gap-1 mt-0.5 truncate">
+              <MapPin className="w-2.5 h-2.5 shrink-0 b360-primary-text" />
+              <span className="truncate">{boutiqueInfo.cityState}</span>
+            </div>
           </div>
         </button>
 
@@ -680,18 +687,20 @@ export function CustomerMobileApp() {
 
             {/* Flagship Boutique Card */}
             <div className="mx-3.5 p-4 rounded-2xl border b360-border b360-surface space-y-2.5 text-xs">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-[10px] uppercase tracking-wider b360-primary-text font-semibold">
                     {lang === 'ta' ? 'நேரடி கடை' : 'Visit Showroom'}
                   </div>
                   <div className="font-display text-base font-semibold b360-ink mt-0.5">
-                    {lang === 'en' ? 'Thirupachi Silks Flagship' : `${boutiqueInfo.name} · மதுரை`}
+                    {lang === 'en' ? 'Thirupass Silks · Madurai' : `${boutiqueInfo.name} · மதுரை`}
                   </div>
                 </div>
-                <div className="w-9 h-9 rounded-xl b360-secondary-bg b360-primary-text flex items-center justify-center shrink-0">
-                  <Store className="w-4 h-4" />
-                </div>
+                <SafeImage
+                  src={BOUTIQUE_IMAGES.brandLogo}
+                  alt="Thirupass Silks Madurai"
+                  className="w-11 h-11 rounded-xl object-cover border border-amber-500/35 shrink-0"
+                />
               </div>
               <div className="space-y-1.5 text-[11px] b360-muted pt-1 border-t b360-border">
                 <div className="flex items-start gap-2">

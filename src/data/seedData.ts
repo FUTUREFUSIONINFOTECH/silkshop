@@ -27,7 +27,11 @@ import dhavaniGreenRedImg from '../assets/images/dhavani_emerald_gold_1796742280
 import veshtiMaroonGoldImg from '../assets/images/pattu_veshti_sattai_1796742251413.jpg';
 import veshtiGreenGoldImg from '../assets/images/veshti_green_gold_1796742299815.jpg';
 
+export const BRAND_LOGO_URL =
+  './assets/aistudio/WhatsApp_Image_2026-12-10_at_11.38.31_AM_9717114a.jpeg';
+
 export const BOUTIQUE_IMAGES = {
+  brandLogo: BRAND_LOGO_URL,
   heroAtelier: heroAtelierImg,
   kanchipuramBridal: kanchipuramBridalImg,
   softSilk: softSilkImg,
@@ -322,7 +326,7 @@ export const DEFAULT_THEME: ThemeConfig = {
 };
 
 export const INITIAL_BOUTIQUE_INFO: BoutiqueInfo = {
-  name: 'திருப்பாச்சி சில்க்ஸ்',
+  name: 'திருப்பாஸ் சில்க்ஸ்',
   tagline: 'பாரம்பரிய தூய பட்டு ஆடைகளின் பிரத்யேக இல்லம்',
   address: '12-A, பிரசன்னா காலனி, 4வது தெரு, அவனியாபுரம்',
   cityState: 'மதுரை, தமிழ்நாடு 625012',
@@ -1087,7 +1091,7 @@ export const INITIAL_STAFF: StaffMember[] = [
     loginId: 'B360-OWN-001',
     passcode: '1234',
     name: 'Keerthana Siriyalu',
-    email: 'owner@silkshop.in',
+    email: 'owner@boutique360.in',
     mobile: '9848000001',
     govId: 'AADHAAR-XXXX-9012',
     address: 'Road No. 45, Jubilee Hills, Hyderabad',
@@ -1104,7 +1108,7 @@ export const INITIAL_STAFF: StaffMember[] = [
     loginId: 'B360-STF-102',
     passcode: '2026',
     name: 'Sanya Verma',
-    email: 'sanya@silkshop.in',
+    email: 'sanya@boutique360.in',
     mobile: '9848000014',
     govId: 'PAN-ABCPV4821K',
     address: 'Flat 304, Madhapur, Hyderabad',
@@ -1121,7 +1125,7 @@ export const INITIAL_STAFF: StaffMember[] = [
     loginId: 'B360-STF-103',
     passcode: '4821',
     name: 'Riya Kapoor',
-    email: 'riya@silkshop.in',
+    email: 'riya@boutique360.in',
     mobile: '9848000027',
     govId: 'AADHAAR-XXXX-3341',
     address: 'Sri Nagar Colony, Hyderabad',
@@ -1138,7 +1142,7 @@ export const INITIAL_STAFF: StaffMember[] = [
     loginId: 'B360-STF-104',
     passcode: '3390',
     name: 'Arjun Rao',
-    email: 'arjun@silkshop.in',
+    email: 'arjun@boutique360.in',
     mobile: '9848000038',
     govId: 'AADHAAR-XXXX-7782',
     address: 'Kondapur, Hyderabad',

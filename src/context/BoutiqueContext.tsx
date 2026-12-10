@@ -145,7 +145,7 @@ interface BoutiqueContextValue {
   exportBackupJson: () => void;
 }
 
-const STORAGE_KEY = 'silkshop_state_v5';
+const STORAGE_KEY = 'boutique360_state_v5';
 
 const BoutiqueContext = createContext<BoutiqueContextValue | null>(null);
 
@@ -170,9 +170,13 @@ function nowLabel(): string {
 }
 
 export function BoutiqueProvider({ children }: { children: React.ReactNode }) {
-  const [boutiqueInfo, setBoutiqueInfo] = useState<BoutiqueInfo>(() =>
-    loadStored('info', INITIAL_BOUTIQUE_INFO)
-  );
+  const [boutiqueInfo, setBoutiqueInfo] = useState<BoutiqueInfo>(() => {
+    const loaded = loadStored('info', INITIAL_BOUTIQUE_INFO);
+    if (loaded.name === 'திருப்பாச்சி சில்க்ஸ்' || loaded.name === 'Thirupachi Silks') {
+      return { ...loaded, name: INITIAL_BOUTIQUE_INFO.name };
+    }
+    return loaded;
+  });
   const [theme, setThemeState] = useState<ThemeConfig>(() =>
     loadStored('theme', DEFAULT_THEME)
   );
@@ -540,7 +544,7 @@ export function BoutiqueProvider({ children }: { children: React.ReactNode }) {
       id: `cust-${Date.now()}`,
       name: (name || '').trim() || 'Boutique Customer',
       mobile: cleanMob || '9848099887',
-      email: (email || '').trim() || 'customer@silkshop.in',
+      email: (email || '').trim() || 'customer@boutique360.in',
       password,
       joinedAt: new Date().toISOString().slice(0, 10),
       totalOrders: 0,
@@ -1187,7 +1191,7 @@ export function BoutiqueProvider({ children }: { children: React.ReactNode }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `silkshop-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `boutique360-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     pushAudit('Super Admin', 'Database Backup Exported', 'Downloaded full JSON snapshot.');

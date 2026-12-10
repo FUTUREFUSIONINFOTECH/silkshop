@@ -388,13 +388,20 @@ export function CustomerWebsiteView() {
             setOnlySaved(false);
             setSearchQuery('');
           }}
-          className="text-left shrink-0 cursor-pointer"
+          className="flex items-center gap-3 text-left shrink-0 cursor-pointer"
         >
-          <div className="font-display text-xl lg:text-2xl font-semibold tracking-tight leading-none b360-ink">
-            {lang === 'en' ? 'Thirupachi Silks' : boutiqueInfo.name}
-          </div>
-          <div className="text-[10px] tracking-[0.08em] b360-muted mt-0.5">
-            {lang === 'en' ? 'திருப்பாச்சி சில்க்ஸ் · Madurai' : 'Thirupachi Silks · மதுரை'}
+          <SafeImage
+            src={BOUTIQUE_IMAGES.brandLogo}
+            alt="Thirupass Silks Logo"
+            className="w-10 h-10 rounded-lg object-cover border border-amber-500/35 shrink-0"
+          />
+          <div>
+            <div className="font-display text-xl lg:text-2xl font-semibold tracking-tight leading-none b360-ink">
+              {lang === 'en' ? 'Thirupass Silks' : boutiqueInfo.name}
+            </div>
+            <div className="text-[10px] tracking-[0.08em] b360-muted mt-0.5">
+              {lang === 'en' ? 'திருப்பாஸ் சில்க்ஸ் · Madurai' : 'Thirupass Silks · மதுரை'}
+            </div>
           </div>
         </button>
 
@@ -493,8 +500,8 @@ export function CustomerWebsiteView() {
             </h1>
             <p className="text-sm text-white/85 leading-relaxed max-w-md">
               {lang === 'ta'
-                ? 'திருப்பாச்சி சில்க்ஸ் — பட்டுச் சேலை (காஞ்சி, சாஃப்ட், டிஷ்யூ, ஆரணி, பனாரசி), பட்டுப் பாவாடை சட்டை, பட்டுப் பாவாடை தாவணி மற்றும் பட்டு வேஷ்டி சட்டை ஆகிய நான்கு தூய பட்டு வகைகள்.'
-                : 'Thirupachi Silks — exclusive pure silk Pattu Sarees (Kanchipuram, Soft Silk, Tissue, Arni & Banarasi), Pattu Pavadai Sattai, Pattu Pavadai Dhavani, and Pattu Veshti Sattai.'}
+                ? 'திருப்பாஸ் சில்க்ஸ் — பட்டுச் சேலை (காஞ்சி, சாஃப்ட், டிஷ்யூ, ஆரணி, பனாரசி), பட்டுப் பாவாடை சட்டை, பட்டுப் பாவாடை தாவணி மற்றும் பட்டு வேஷ்டி சட்டை ஆகிய நான்கு தூய பட்டு வகைகள்.'
+                : 'Thirupass Silks — exclusive pure silk Pattu Sarees (Kanchipuram, Soft Silk, Tissue, Arni & Banarasi), Pattu Pavadai Sattai, Pattu Pavadai Dhavani, and Pattu Veshti Sattai.'}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
@@ -900,12 +907,22 @@ export function CustomerWebsiteView() {
         )}
       </section>
 
-      {/* Thirupachi Silks Madurai Footer */}
+      {/* Thirupass Silks Madurai Footer */}
       <footer className="border-t b360-border b360-surface px-6 lg:px-10 py-10 text-xs">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-2">
-            <div className="font-display text-xl font-semibold b360-ink">
-              {lang === 'en' ? 'Thirupachi Silks' : boutiqueInfo.name}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-3">
+              <SafeImage
+                src={BOUTIQUE_IMAGES.brandLogo}
+                alt="Thirupass Silks Madurai"
+                className="w-12 h-12 rounded-xl object-cover border border-amber-500/35 shrink-0"
+              />
+              <div>
+                <div className="font-display text-xl font-semibold b360-ink leading-tight">
+                  {lang === 'en' ? 'Thirupass Silks' : boutiqueInfo.name}
+                </div>
+                <div className="text-[11px] b360-muted">Madurai · Pure Silk</div>
+              </div>
             </div>
             <p className="b360-muted leading-relaxed">
               {lang === 'en'
@@ -913,7 +930,7 @@ export function CustomerWebsiteView() {
                 : boutiqueInfo.tagline}
             </p>
             <p className="text-[11px] b360-muted font-mono">
-              GSTIN: {boutiqueInfo.gstin} · thirupachisilks.in
+              GSTIN: {boutiqueInfo.gstin} · thirupass.com
             </p>
           </div>
           <div className="space-y-2">

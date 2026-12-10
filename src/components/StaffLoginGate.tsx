@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { useBoutique } from '../context/BoutiqueContext';
+import { BRAND_LOGO_URL } from '../data/seedData';
 
 interface StaffLoginGateProps {
   portalLabel: string;
@@ -38,13 +39,22 @@ export function StaffLoginGate({
           onSubmit={handleSubmit}
           className="lg:col-span-6 p-7 rounded-xl border b360-border b360-bg space-y-5"
         >
-          <div className="space-y-1.5 pb-4 border-b b360-border">
-            <div className="text-xs b360-muted">
-              {boutiqueInfo.name} · {portalLabel}
+          <div className="space-y-2 pb-4 border-b b360-border">
+            <div className="flex items-center gap-3">
+              <img
+                src={BRAND_LOGO_URL}
+                alt={boutiqueInfo.name}
+                className="w-11 h-11 rounded-xl object-cover border border-amber-500/35 shrink-0"
+              />
+              <div>
+                <div className="text-xs b360-muted">
+                  {boutiqueInfo.name} · {portalLabel}
+                </div>
+                <h1 className="font-display text-2xl font-semibold b360-ink leading-tight">
+                  Staff Login Required
+                </h1>
+              </div>
             </div>
-            <h1 className="font-display text-2xl font-semibold b360-ink">
-              Staff Login Required
-            </h1>
             <p className="text-xs b360-muted leading-relaxed">{subtitle}</p>
           </div>
 
